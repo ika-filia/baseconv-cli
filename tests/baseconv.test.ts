@@ -46,6 +46,12 @@ test('convert combines parsing, formatting, and grouping', () => {
   assert.equal(convert('255', 10, 16, { upper: true }), 'FF');
 });
 
+test('handles base 36 and custom separators', () => {
+  assert.equal(convert('zz', 36, 10), '1295');
+  assert.equal(convert('255', 10, 16, { group: 2, separator: ':' }), 'ff');
+  assert.equal(convert('65535', 10, 16, { group: 2, separator: ':' }), 'ff:ff');
+});
+
 test('rejects invalid bases and digits', () => {
   assert.throws(() => parseInBase('2', 2), BaseError);
   assert.throws(() => parseInBase('', 10), BaseError);
